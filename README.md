@@ -1,4 +1,26 @@
-# RoRo — Cross-Asset Risk-Regime Classification Engine
+<div align="center">
+
+# RoRo
+
+### Cross-Asset Risk-Regime Classification Engine
+
+**A daily, reproducible risk-on / risk-off classifier built from the realized return-vs-volatility slope across 64 country index series.**
+
+[![Python](https://img.shields.io/badge/python-3.12-3776ab?logo=python&logoColor=white)](pyproject.toml)
+[![uv](https://img.shields.io/badge/env-uv-de5fe9?logo=uv&logoColor=white)](uv.lock)
+[![Status](https://img.shields.io/badge/status-v1.1%20diagnostic-f59e0b)](#12-limitations-and-roadmap)
+[![statsmodels](https://img.shields.io/badge/statsmodels-0.14-4051b5)](pyproject.toml)
+[![Plotly](https://img.shields.io/badge/Plotly-report-3f4f75?logo=plotly&logoColor=white)](#7-the-interactive-report)
+[![FRED](https://img.shields.io/badge/validation-FRED-1f6feb)](#5-methodology)
+[![mypy](https://img.shields.io/badge/mypy-strict-2a6db2)](pyproject.toml)
+[![Ruff](https://img.shields.io/badge/lint-ruff-d7ff64?logo=ruff&logoColor=black)](pyproject.toml)
+
+[Abstract](#1-abstract) · [Thesis](#2-thesis-and-academic-foundations) · [Methodology](#5-methodology) · [Architecture](#6-system-architecture) · [Report](#7-the-interactive-report) · [Install & usage](#10-installation-and-usage) · [Outputs](#11-output-reference) · [References](#13-references)
+
+</div>
+
+---
+
 
 > A daily, reproducible, academically-anchored classifier of the global "risk-on / risk-off" (RoRo) state, estimated from the cross-sectional relationship between realized return and realized volatility across 64 country-level index series, segmented into 10 cuts, and validated against external risk-cycle proxies and internal composite aggregates.
 
@@ -11,6 +33,19 @@
 *Cap-weighted cross-sectional price-of-risk (the realized SML slope) for the global universe over ~6 years, shaded by tercile regime band (risk-off red / transitional grey / risk-on green).*
 
 ---
+
+## At a glance
+
+| | |
+|---|---|
+| **Universe** | 32 countries × (equity + fixed income) = 64 local-currency series, plus composite aggregates held out as consistency checks |
+| **History** | 2008-12-31 → 2026-05-26 (~17.4 years, ~4,540 trading days) |
+| **Core signal** | Daily cross-sectional WLS slope of 3-month return on EWMA volatility (the realized price of risk), cap-weighted and equal-weighted |
+| **Segmentation** | 10 cuts: global, DM, EM, Equity, FI, the four DM/EM × Eq/FI intersections, LatAm |
+| **Classifiers** | Percentile / tercile (production default); optional HMM / Markov-switching and Statistical Jump Model overlays |
+| **Companion signals** | Correlation structure (PC1 share, average pairwise correlation), 1-month tripwire, exact per-asset regime attribution |
+| **Validation** | Five FRED proxies (VIX, BBB OAS, EM corporate OAS, HY OAS, 2s10s) and internal composite checks; six acceptance gates |
+| **Outputs** | Byte-identical CSV artifacts and a self-contained interactive HTML report |
 
 ## Table of Contents
 
